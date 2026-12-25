@@ -1,0 +1,6 @@
+Package {
+    name: "blood-srt"
+    version: "0.1.0"
+    entry: "bsrt.main"
+    toolchain: "0.0.22"
+}

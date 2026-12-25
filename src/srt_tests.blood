@@ -1,0 +1,151 @@
+namespace bsrt
+
+fn ms_of(s: str) -> i64 {
+    if parse_time(s, 0) is .Some((t, _)) { t } else { -1 }
+}
+
+fn cli_of(args: [str]) -> Cli fails { Usage } {
+    let v: Vec<str> = Vec.new()
+    for a in args { v.push(a.clone()) }
+    parse_cli(v)?
+}
+
+/// Writes `input` (and `other`, if not empty) to an in-memory file system, runs the CLI
+/// arguments `args` with `-o out`, and answers the output file.
+fn run_mem(input: str, other: str, args: [str]) -> str fails { std.sys.IoError, std.Malformed, Usage } {
+    let v: Vec<str> = Vec.new()
+    v.push("in.srt")
+    for a in args { v.push(a.clone()) }
+    v.push("-o")
+    v.push("out.txt")
+    let c = parse_cli(v)?
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        std.sys.Fs.write("in.srt", std.bytes.of_str(input))?
+        if !other.is_empty() { std.sys.Fs.write("b.srt", std.bytes.of_str(other))? }
+        run(c)?
+        std.sys.Fs.read_text("out.txt")?
+    }
+}
+
+/// All cues of `input`, read in chunks of `chunk` bytes.
+fn read_all(input: str, chunk: u64) -> Vec<Cue> fails { std.sys.IoError } {
+    provide { std.sys.MemFs } {
+        std.sys.Fs.write("x", std.bytes.of_str(input))?
+        let r = CueReader.open_with("x", chunk)?
+        let out: Vec<Cue> = Vec.new()
+        while r.next()? is .Some(c) { out.push(c) }
+        out
+    }
+}
+
+test "timestamps in SRT and WebVTT forms" {
+    assert ms_of("00:00:01,000") == 1000
+    assert ms_of("01:02:03.456") == 3723456
+    assert ms_of("02:03.4") == 123400
+    assert ms_of("100:00:00,000") == 360000000
+    assert ms_of("00:61:00,000") == -1
+    assert ms_of("1,000") == -1
+    assert ms_of("x") == -1
+    let out = std.bytes.Bytes.new()
+    push_time(mut out, 3723456, ',')
+    push_time(mut out, 5, '.')
+    assert out.to_str()? == "01:02:03,45600:00:00.005"
+}
+
+test "shift amounts" {
+    assert parse_shift("+1.5s")? == 1500
+    assert parse_shift("-500ms")? == -500
+    assert parse_shift("2.25")? == 2250
+    assert parse_shift("-00:00:01,250")? == -1250
+    assert parse_shift("3s")? == 3000
+    let bad = try parse_shift("1.2.3")
+    assert bad.is_err()
+    let bad2 = try parse_shift("abc")
+    assert bad2.is_err()
+}
+
+test "argument parsing" {
+    let c = cli_of(["a.srt", "--shift", "+2s", "--to", "vtt", "--fix-overlaps"])?
+    assert c.input == "a.srt"
+    assert c.shift == 2000
+    assert c.to == "vtt"
+    assert c.fix
+    let bad = try cli_of(["a.srt", "--to", "ass"])
+    assert bad.is_err()
+    let none = try cli_of([])
+    assert none.is_err()
+}
+
+test "blocks: SRT, WebVTT ids and settings, skipped blocks" {
+    let s = std.bytes.of_str("7\r\n00:00:01,000 --> 00:00:02,000 X1:10 X2:20\r\nHi\r\nthere\r\n")
+    let .Some(c) = parse_block(s, 0, s.len()) else { assert false; return }
+    assert c.start == 1000 && c.end == 2000
+    assert c.id == "7"
+    assert c.settings == "X1:10 X2:20"
+    assert c.text == std.bytes.of_str("Hi\nthere")
+    let v = std.bytes.of_str("intro\n00:01.000 --> 00:02.500 align:start line:0\n<v Bob>Hello\n")
+    let .Some(d) = parse_block(v, 0, v.len()) else { assert false; return }
+    assert d.id == "intro" && d.settings == "align:start line:0" && d.end == 2500
+    let note = std.bytes.of_str("NOTE this is 00:01.000 --> 00:02.000\n")
+    assert parse_block(note, 0, note.len()).is_none()
+    let head = std.bytes.of_str("WEBVTT - title\n")
+    assert parse_block(head, 0, head.len()).is_none()
+}
+
+test "visible characters skip markup and newlines" {
+    assert visible_chars(std.bytes.of_str("<i>Hi</i> {\\an8}there\nyou")) == 11
+    assert visible_chars(std.bytes.of_str("çağrı")) == 5
+}
+
+test "reader gives the same cues whatever the chunk size" {
+    let src = "\u{FEFF}1\r\n00:00:01,000 --> 00:00:02,000\r\nA\r\n\r\n\r\n2\n00:00:03,000 --> 00:00:04,000\nB\nB2\n\n3\n00:00:05,000 --> 00:00:06,000\nC"
+    let want = read_all(src, CHUNK)?
+    assert want.len() == 3
+    assert want[0].id == "1"
+    assert want[2].text == std.bytes.of_str("C")
+    for chunk in [7u64, 16u64, 33u64, 64u64] {
+        let got = read_all(src, chunk)?
+        assert got.len() == 3
+        for i in 0..3 {
+            assert got[i].start == want[i].start && got[i].end == want[i].end
+            assert got[i].text == want[i].text
+        }
+    }
+}
+
+test "shift renumbers, clamps and drops" {
+    let src = "5\n00:00:00,200 --> 00:00:00,400\ngone\n\n9\n00:00:00,500 --> 00:00:01,500\nclamped\n\n12\n00:00:02,000 --> 00:00:03,000\nmoved\n"
+    let got = run_mem(src, "", ["--shift", "-0.8s"])?
+    assert got == "1\n00:00:00,000 --> 00:00:00,700\nclamped\n\n2\n00:00:01,200 --> 00:00:02,200\nmoved\n\n"
+}
+
+test "SRT to WebVTT and back" {
+    let src = "1\n00:00:01,000 --> 00:00:02,000 X1:1 X2:2 Y1:3 Y2:4\n<b>A</b>\n"
+    let vtt = run_mem(src, "", ["--to", "vtt"])?
+    assert vtt == "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\n<b>A</b>\n\n"
+    let srt = run_mem(vtt, "", ["--to", "srt"])?
+    assert srt == "1\n00:00:01,000 --> 00:00:02,000\n<b>A</b>\n\n"
+    let keep = run_mem("WEBVTT\n\nNOTE hi\n\n3\n00:01.000 --> 00:02.000 align:end\nX\n", "", [])?
+    assert keep == "WEBVTT\n\n3\n00:00:01.000 --> 00:00:02.000 align:end\nX\n\n"
+}
+
+test "fix overlaps and merge" {
+    let a = "1\n00:00:01,000 --> 00:00:03,000\nA\n\n2\n00:00:02,000 --> 00:00:04,000\nB\n"
+    let fixed = run_mem(a, "", ["--fix-overlaps"])?
+    assert fixed == "1\n00:00:01,000 --> 00:00:02,000\nA\n\n2\n00:00:02,000 --> 00:00:04,000\nB\n\n"
+    let b = "1\n00:00:01,500 --> 00:00:01,800\nm\n\n2\n00:00:05,000 --> 00:00:06,000\nn\n"
+    let merged = run_mem(a, b, ["--merge", "b.srt"])?
+    assert merged == "1\n00:00:01,000 --> 00:00:03,000\nA\n\n2\n00:00:01,500 --> 00:00:01,800\nm\n\n3\n00:00:02,000 --> 00:00:04,000\nB\n\n4\n00:00:05,000 --> 00:00:06,000\nn\n\n"
+}
+
+test "stats" {
+    let a = "1\n00:00:01,000 --> 00:00:03,000\nHello world\n\n2\n00:00:02,000 --> 00:00:02,500\nThis is far too fast\n\n3\n00:00:10,000 --> 00:00:20,000\n\n"
+    let got = run_mem(a, "", ["--stats"])?
+    assert got.contains("cues:              3\n")
+    assert got.contains("overlapping cues:  1\n")
+    assert got.contains("empty cues:        1\n")
+    assert got.contains("40.0 max (cue 2)")
+    assert got.contains("over 21 chars/s:   1\n")
+    assert got.contains("shorter than 0.83s:1\n")
+    assert got.contains("longer than 7 s:   1\n")
+}

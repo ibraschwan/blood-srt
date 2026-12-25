@@ -1,0 +1,105 @@
+/// Streaming input: a file read in 1 MiB chunks and cut into blank-line-separated blocks, so
+/// memory stays flat whatever the file size.
+namespace bsrt
+
+pub const CHUNK: u64 = 1048576
+
+pub struct CueReader {
+    pub path: str,
+    pub offset: u64,
+    pub size: u64,
+    pub buf: std.bytes.Bytes,
+    pub pos: u64,
+    pub eof: bool,
+    pub first: bool,
+    /// Set when the input starts with `WEBVTT`.
+    pub vtt: bool,
+    /// Bytes per read (`CHUNK`; smaller in tests to exercise chunk boundaries).
+    pub chunk: u64,
+}
+
+pub fn CueReader.open(path: str) -> CueReader needs { std.sys.Fs } fails { std.sys.IoError } {
+    CueReader.open_with(path, CHUNK)?
+}
+
+pub fn CueReader.open_with(path: str, chunk: u64) -> CueReader needs { std.sys.Fs } fails { std.sys.IoError } {
+    let st = std.sys.Fs.stat(path)?
+    CueReader { path: path.clone(), offset: 0, size: st.len, buf: std.bytes.Bytes.with_capacity(chunk + 4096), pos: 0, eof: false, first: true, vtt: false, chunk }
+}
+
+/// Reads the next chunk, keeping the unconsumed tail at the front of the buffer.
+fn refill(mut r: CueReader) needs { std.sys.Fs } fails { std.sys.IoError } {
+    if r.pos > 0 {
+        r.buf.consume(r.pos)
+        r.pos = 0
+    }
+    if r.offset >= r.size {
+        r.eof = true
+        return
+    }
+    let fd = std.sys.Fs.open(r.path, std.sys.OpenHow.Read)?
+    let got = std.sys.Fs.read_at(fd, r.offset, r.chunk, mut r.buf) catch {
+        e => {
+            std.sys.Fs.close_quiet(move fd)
+            fail e
+        },
+    }
+    std.sys.Fs.close_quiet(move fd)
+    r.offset += got
+    if got == 0 { r.eof = true }
+    if r.first && r.buf.len() >= 3 {
+        let v = r.buf.view_of()
+        // drop a UTF-8 byte order mark
+        if v[0] == 0xEFu8 && v[1] == 0xBBu8 && v[2] == 0xBFu8 { r.pos = 3 }
+        let rest = v[r.pos..v.len()]
+        r.vtt = rest.len() >= 6 && rest[0..6] == std.bytes.of_str("WEBVTT")
+    }
+    r.first = false
+}
+
+/// The next cue, or `.None` at the end of the input. Blocks without a timing line are skipped.
+pub fn CueReader.next(mut r: CueReader) -> Option<Cue> needs { std.sys.Fs } fails { std.sys.IoError } {
+    loop {
+        if r.first { refill(mut r)? }
+        let v = r.buf.view_of()
+        let n = v.len()
+        // skip blank lines
+        let at = r.pos
+        loop {
+            if at >= n { break }
+            let nl = std.bytes.find_byte(v, at, n, '\n')
+            let blank = nl == at || (nl == at + 1 && v[at] == '\r')
+            if !blank || nl >= n { break }
+            at = nl + 1
+        }
+        // find the block end: a blank line, or the end of the data at EOF
+        let line = at
+        let end: u64 = loop {
+            if line >= n { break n }
+            let nl = std.bytes.find_byte(v, line, n, '\n')
+            if nl >= n { break n }
+            let next = nl + 1
+            if next < n {
+                let nl2 = std.bytes.find_byte(v, next, n, '\n')
+                let blank = nl2 == next || (nl2 == next + 1 && v[next] == '\r')
+                if blank && nl2 < n { break nl + 1 }
+            }
+            line = next
+        }
+        let complete = end < n || r.eof
+        if !complete {
+            if r.eof { return .None }
+            r.pos = at
+            refill(mut r)?
+            continue
+        }
+        if at >= n {
+            if r.eof { return .None }
+            r.pos = at
+            refill(mut r)?
+            continue
+        }
+        r.pos = end
+        if parse_block(v, at, end) is .Some(c) { return .Some(c) }
+    }
+}

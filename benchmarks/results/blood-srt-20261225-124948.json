@@ -1,0 +1,2214 @@
+{
+ "environment": {
+  "date_utc": "2026-12-25T09:49:48Z",
+  "load_average_1_5_15min": "16.57 12.70 10.38",
+  "os": "Darwin 27.0.0 arm64",
+  "python": "3.9.6",
+  "blood": "blood 0.0.22 (#609f4152, store vintage #97d9c993)",
+  "cpu": "Apple M5",
+  "cores": "10",
+  "ram_bytes": "34359738368",
+  "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers"
+ },
+ "cases": [
+  {
+   "case": "shift +1.5 s, 10,000 cues (0.7 MB)",
+   "runs": 10,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-10000.srt --shift +1.5s -o $TMP/bsrt-bench-z1ip9mjw/b.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.007319625000000052,
+       "user_s": 0.002858,
+       "sys_s": 0.002398,
+       "cpu_s": 0.005256,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.00577987499999999,
+       "user_s": 0.0025859999999999998,
+       "sys_s": 0.0017339999999999999,
+       "cpu_s": 0.004319999999999999,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.006498499999999963,
+       "user_s": 0.002839,
+       "sys_s": 0.001612,
+       "cpu_s": 0.004451,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005432083999999948,
+       "user_s": 0.00248,
+       "sys_s": 0.001462,
+       "cpu_s": 0.003942,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005422458000000185,
+       "user_s": 0.002603,
+       "sys_s": 0.0013859999999999999,
+       "cpu_s": 0.0039889999999999995,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.00601837500000002,
+       "user_s": 0.002708,
+       "sys_s": 0.001553,
+       "cpu_s": 0.004261,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005197000000000118,
+       "user_s": 0.002489,
+       "sys_s": 0.0013369999999999999,
+       "cpu_s": 0.0038259999999999995,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005579000000000001,
+       "user_s": 0.002534,
+       "sys_s": 0.001428,
+       "cpu_s": 0.003962,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005491667000000033,
+       "user_s": 0.002466,
+       "sys_s": 0.00165,
+       "cpu_s": 0.004116,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005501792000000005,
+       "user_s": 0.002448,
+       "sys_s": 0.001651,
+       "cpu_s": 0.004099,
+       "maxrss_bytes": 3407872.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.005540396000000003,
+     "min_wall_s": 0.005197000000000118,
+     "max_wall_s": 0.007319625000000052,
+     "median_cpu_s": 0.0041075,
+     "peak_rss_mb": 3.25
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-10000.srt --shift 1500 -o $TMP/bsrt-bench-z1ip9mjw/p.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.05567533299999994,
+       "user_s": 0.042254,
+       "sys_s": 0.008542,
+       "cpu_s": 0.050796,
+       "maxrss_bytes": 17367040.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.06228145800000007,
+       "user_s": 0.048333999999999995,
+       "sys_s": 0.00703,
+       "cpu_s": 0.055364,
+       "maxrss_bytes": 17481728.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04822016699999998,
+       "user_s": 0.039134999999999996,
+       "sys_s": 0.006571,
+       "cpu_s": 0.045706,
+       "maxrss_bytes": 17301504.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.048335540999999926,
+       "user_s": 0.039077,
+       "sys_s": 0.005996,
+       "cpu_s": 0.045073,
+       "maxrss_bytes": 17268736.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.05058908400000006,
+       "user_s": 0.040256,
+       "sys_s": 0.006927,
+       "cpu_s": 0.047183,
+       "maxrss_bytes": 17350656.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04921229199999999,
+       "user_s": 0.040004,
+       "sys_s": 0.00624,
+       "cpu_s": 0.046244,
+       "maxrss_bytes": 17317888.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04900358299999996,
+       "user_s": 0.039667999999999995,
+       "sys_s": 0.005781,
+       "cpu_s": 0.045448999999999996,
+       "maxrss_bytes": 17268736.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04886241700000005,
+       "user_s": 0.039956,
+       "sys_s": 0.006069,
+       "cpu_s": 0.046024999999999996,
+       "maxrss_bytes": 17661952.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.048416707999999975,
+       "user_s": 0.039186,
+       "sys_s": 0.006462,
+       "cpu_s": 0.045648,
+       "maxrss_bytes": 17334272.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.0505599590000001,
+       "user_s": 0.040118999999999995,
+       "sys_s": 0.006611,
+       "cpu_s": 0.046729999999999994,
+       "maxrss_bytes": 17268736.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.049107937499999976,
+     "min_wall_s": 0.04822016699999998,
+     "max_wall_s": 0.06228145800000007,
+     "median_cpu_s": 0.046134499999999995,
+     "peak_rss_mb": 16.84375
+    },
+    {
+     "name": "ffmpeg -itsoffset",
+     "argv": "ffmpeg -nostdin -loglevel error -y -itsoffset 1.5 -i $DATA/srt/cues-10000.srt $TMP/bsrt-bench-z1ip9mjw/f.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.08282270799999991,
+       "user_s": 0.088889,
+       "sys_s": 0.062771,
+       "cpu_s": 0.15166,
+       "maxrss_bytes": 18087936.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08942395800000003,
+       "user_s": 0.092678,
+       "sys_s": 0.068135,
+       "cpu_s": 0.16081299999999998,
+       "maxrss_bytes": 18186240.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08050516600000002,
+       "user_s": 0.089102,
+       "sys_s": 0.060578999999999994,
+       "cpu_s": 0.149681,
+       "maxrss_bytes": 18120704.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.09057816600000002,
+       "user_s": 0.09306199999999999,
+       "sys_s": 0.067245,
+       "cpu_s": 0.16030699999999998,
+       "maxrss_bytes": 18186240.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08735195799999995,
+       "user_s": 0.08864699999999999,
+       "sys_s": 0.061971,
+       "cpu_s": 0.15061799999999997,
+       "maxrss_bytes": 18235392.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08139616700000007,
+       "user_s": 0.088832,
+       "sys_s": 0.061675999999999995,
+       "cpu_s": 0.15050799999999998,
+       "maxrss_bytes": 18071552.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.0812250000000001,
+       "user_s": 0.08913299999999999,
+       "sys_s": 0.060739999999999995,
+       "cpu_s": 0.14987299999999998,
+       "maxrss_bytes": 18087936.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.09212670899999997,
+       "user_s": 0.092635,
+       "sys_s": 0.07134599999999999,
+       "cpu_s": 0.163981,
+       "maxrss_bytes": 18219008.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.07986029099999992,
+       "user_s": 0.088359,
+       "sys_s": 0.060311,
+       "cpu_s": 0.14867,
+       "maxrss_bytes": 18104320.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08695504200000004,
+       "user_s": 0.091582,
+       "sys_s": 0.064715,
+       "cpu_s": 0.156297,
+       "maxrss_bytes": 18300928.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.08488887499999997,
+     "min_wall_s": 0.07986029099999992,
+     "max_wall_s": 0.09212670899999997,
+     "median_cpu_s": 0.15113899999999997,
+     "peak_rss_mb": 17.453125
+    }
+   ]
+  },
+  {
+   "case": "SRT to WebVTT, 10,000 cues (0.7 MB)",
+   "runs": 10,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-10000.srt --to vtt -o $TMP/bsrt-bench-z1ip9mjw/b.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.005638124999999938,
+       "user_s": 0.00246,
+       "sys_s": 0.0014069999999999998,
+       "cpu_s": 0.0038669999999999998,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005445583000000198,
+       "user_s": 0.002542,
+       "sys_s": 0.001547,
+       "cpu_s": 0.004089,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005143667000000018,
+       "user_s": 0.00241,
+       "sys_s": 0.0012749999999999999,
+       "cpu_s": 0.003685,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.0059407090000003215,
+       "user_s": 0.002483,
+       "sys_s": 0.001691,
+       "cpu_s": 0.004174,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005777750000000026,
+       "user_s": 0.0027589999999999997,
+       "sys_s": 0.001447,
+       "cpu_s": 0.004206,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.006238874999999755,
+       "user_s": 0.002554,
+       "sys_s": 0.001651,
+       "cpu_s": 0.0042049999999999995,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005038917000000254,
+       "user_s": 0.0023829999999999997,
+       "sys_s": 0.0012439999999999999,
+       "cpu_s": 0.0036269999999999996,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005517415999999997,
+       "user_s": 0.002464,
+       "sys_s": 0.001664,
+       "cpu_s": 0.004128,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.006765917000000066,
+       "user_s": 0.0026969999999999997,
+       "sys_s": 0.001782,
+       "cpu_s": 0.0044789999999999995,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.004994417000000251,
+       "user_s": 0.002378,
+       "sys_s": 0.0014169999999999999,
+       "cpu_s": 0.0037949999999999998,
+       "maxrss_bytes": 3358720.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.005577770499999968,
+     "min_wall_s": 0.004994417000000251,
+     "max_wall_s": 0.006765917000000066,
+     "median_cpu_s": 0.004108499999999999,
+     "peak_rss_mb": 3.203125
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-10000.srt --to-vtt -o $TMP/bsrt-bench-z1ip9mjw/p.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.04886070800000031,
+       "user_s": 0.039289,
+       "sys_s": 0.006391,
+       "cpu_s": 0.04568,
+       "maxrss_bytes": 17203200.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.049649582999999886,
+       "user_s": 0.039566,
+       "sys_s": 0.0067139999999999995,
+       "cpu_s": 0.046279999999999995,
+       "maxrss_bytes": 17203200.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.05211595799999991,
+       "user_s": 0.041642,
+       "sys_s": 0.007065,
+       "cpu_s": 0.048707,
+       "maxrss_bytes": 17252352.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04991224999999977,
+       "user_s": 0.039418999999999996,
+       "sys_s": 0.007108,
+       "cpu_s": 0.046527,
+       "maxrss_bytes": 17317888.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04844358300000007,
+       "user_s": 0.039032,
+       "sys_s": 0.0064199999999999995,
+       "cpu_s": 0.045452,
+       "maxrss_bytes": 17170432.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04716804200000002,
+       "user_s": 0.038176,
+       "sys_s": 0.006422,
+       "cpu_s": 0.044598,
+       "maxrss_bytes": 17121280.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.05258308300000003,
+       "user_s": 0.042022,
+       "sys_s": 0.007205,
+       "cpu_s": 0.04922699999999999,
+       "maxrss_bytes": 17907712.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04876058299999997,
+       "user_s": 0.039046,
+       "sys_s": 0.006281999999999999,
+       "cpu_s": 0.04532799999999999,
+       "maxrss_bytes": 17137664.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.049818417000000004,
+       "user_s": 0.039189999999999996,
+       "sys_s": 0.0073089999999999995,
+       "cpu_s": 0.046499,
+       "maxrss_bytes": 17170432.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.048916583000000013,
+       "user_s": 0.038867,
+       "sys_s": 0.006653,
+       "cpu_s": 0.04552,
+       "maxrss_bytes": 17416192.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.04928308299999995,
+     "min_wall_s": 0.04716804200000002,
+     "max_wall_s": 0.05258308300000003,
+     "median_cpu_s": 0.04597999999999999,
+     "peak_rss_mb": 17.078125
+    },
+    {
+     "name": "ffmpeg",
+     "argv": "ffmpeg -nostdin -loglevel error -y -i $DATA/srt/cues-10000.srt $TMP/bsrt-bench-z1ip9mjw/f.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.0906468330000001,
+       "user_s": 0.094482,
+       "sys_s": 0.067828,
+       "cpu_s": 0.16231,
+       "maxrss_bytes": 18235392.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08409595800000025,
+       "user_s": 0.092315,
+       "sys_s": 0.06269999999999999,
+       "cpu_s": 0.155015,
+       "maxrss_bytes": 18235392.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08085945799999994,
+       "user_s": 0.090223,
+       "sys_s": 0.061076,
+       "cpu_s": 0.151299,
+       "maxrss_bytes": 18284544.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08593062500000004,
+       "user_s": 0.092029,
+       "sys_s": 0.062718,
+       "cpu_s": 0.154747,
+       "maxrss_bytes": 18219008.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08708179200000021,
+       "user_s": 0.09171399999999999,
+       "sys_s": 0.062213,
+       "cpu_s": 0.15392699999999998,
+       "maxrss_bytes": 18251776.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08682454099999992,
+       "user_s": 0.094994,
+       "sys_s": 0.064026,
+       "cpu_s": 0.15902,
+       "maxrss_bytes": 18251776.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08560970799999978,
+       "user_s": 0.09244899999999999,
+       "sys_s": 0.061973999999999994,
+       "cpu_s": 0.15442299999999998,
+       "maxrss_bytes": 18219008.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.08022841699999983,
+       "user_s": 0.09113399999999999,
+       "sys_s": 0.058522,
+       "cpu_s": 0.14965599999999998,
+       "maxrss_bytes": 18333696.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.090556458,
+       "user_s": 0.094202,
+       "sys_s": 0.065227,
+       "cpu_s": 0.159429,
+       "maxrss_bytes": 18251776.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.09158583300000034,
+       "user_s": 0.094493,
+       "sys_s": 0.067506,
+       "cpu_s": 0.161999,
+       "maxrss_bytes": 18333696.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.08637758299999998,
+     "min_wall_s": 0.08022841699999983,
+     "max_wall_s": 0.09158583300000034,
+     "median_cpu_s": 0.154881,
+     "peak_rss_mb": 17.484375
+    }
+   ]
+  },
+  {
+   "case": "stats, 10,000 cues (0.7 MB)",
+   "runs": 10,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-10000.srt --stats -o $TMP/bsrt-bench-z1ip9mjw/b.txt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.006533292000000301,
+       "user_s": 0.002881,
+       "sys_s": 0.002042,
+       "cpu_s": 0.004923,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.00567445799999966,
+       "user_s": 0.002595,
+       "sys_s": 0.001686,
+       "cpu_s": 0.004281,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005753208000000232,
+       "user_s": 0.0026639999999999997,
+       "sys_s": 0.001669,
+       "cpu_s": 0.004333,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.0052178750000000385,
+       "user_s": 0.0025729999999999998,
+       "sys_s": 0.001251,
+       "cpu_s": 0.0038239999999999997,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005811541000000364,
+       "user_s": 0.002704,
+       "sys_s": 0.0017009999999999998,
+       "cpu_s": 0.004404999999999999,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.006782834000000015,
+       "user_s": 0.002872,
+       "sys_s": 0.001831,
+       "cpu_s": 0.004703,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.00722474999999978,
+       "user_s": 0.0030139999999999998,
+       "sys_s": 0.002147,
+       "cpu_s": 0.005161,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005912707999999434,
+       "user_s": 0.002649,
+       "sys_s": 0.001789,
+       "cpu_s": 0.004438,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005404332999999539,
+       "user_s": 0.002676,
+       "sys_s": 0.001302,
+       "cpu_s": 0.003978,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.005358583000000472,
+       "user_s": 0.00263,
+       "sys_s": 0.001224,
+       "cpu_s": 0.003854,
+       "maxrss_bytes": 2719744.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.005782374500000298,
+     "min_wall_s": 0.0052178750000000385,
+     "max_wall_s": 0.00722474999999978,
+     "median_cpu_s": 0.004369,
+     "peak_rss_mb": 2.59375
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-10000.srt --stats -o $TMP/bsrt-bench-z1ip9mjw/p.txt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.047537290999999815,
+       "user_s": 0.037915,
+       "sys_s": 0.0063349999999999995,
+       "cpu_s": 0.04425,
+       "maxrss_bytes": 16056320.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04530283300000004,
+       "user_s": 0.036599,
+       "sys_s": 0.005765,
+       "cpu_s": 0.042364,
+       "maxrss_bytes": 15925248.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.044961958000000024,
+       "user_s": 0.036231,
+       "sys_s": 0.005717,
+       "cpu_s": 0.041948,
+       "maxrss_bytes": 15810560.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04586204199999999,
+       "user_s": 0.037002,
+       "sys_s": 0.006065,
+       "cpu_s": 0.043067,
+       "maxrss_bytes": 15794176.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.044954291999999896,
+       "user_s": 0.03609,
+       "sys_s": 0.0061389999999999995,
+       "cpu_s": 0.042228999999999996,
+       "maxrss_bytes": 15745024.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04808220800000029,
+       "user_s": 0.037412999999999995,
+       "sys_s": 0.006565,
+       "cpu_s": 0.043977999999999996,
+       "maxrss_bytes": 15859712.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04924829200000058,
+       "user_s": 0.037944,
+       "sys_s": 0.007111999999999999,
+       "cpu_s": 0.045056,
+       "maxrss_bytes": 16089088.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04543441700000006,
+       "user_s": 0.036156,
+       "sys_s": 0.006121,
+       "cpu_s": 0.042277,
+       "maxrss_bytes": 15958016.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.04559437499999941,
+       "user_s": 0.036591,
+       "sys_s": 0.0059759999999999995,
+       "cpu_s": 0.042567,
+       "maxrss_bytes": 15974400.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.045888416000000376,
+       "user_s": 0.036437,
+       "sys_s": 0.005778999999999999,
+       "cpu_s": 0.042216,
+       "maxrss_bytes": 15908864.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.0457282084999997,
+     "min_wall_s": 0.044954291999999896,
+     "max_wall_s": 0.04924829200000058,
+     "median_cpu_s": 0.0424655,
+     "peak_rss_mb": 15.34375
+    }
+   ]
+  },
+  {
+   "case": "shift +1.5 s, 100,000 cues (7.1 MB)",
+   "runs": 10,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-100000.srt --shift +1.5s -o $TMP/bsrt-bench-z1ip9mjw/b.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.023863125000000096,
+       "user_s": 0.017804999999999998,
+       "sys_s": 0.003368,
+       "cpu_s": 0.021172999999999997,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.026060833999999033,
+       "user_s": 0.019825,
+       "sys_s": 0.004031,
+       "cpu_s": 0.023856,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.026235125000001247,
+       "user_s": 0.019202999999999998,
+       "sys_s": 0.004534,
+       "cpu_s": 0.023736999999999998,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.024464500000000555,
+       "user_s": 0.018652,
+       "sys_s": 0.0036769999999999997,
+       "cpu_s": 0.022328999999999998,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.025939624999999467,
+       "user_s": 0.018643,
+       "sys_s": 0.004532,
+       "cpu_s": 0.023175,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.023538250000001426,
+       "user_s": 0.017995,
+       "sys_s": 0.003542,
+       "cpu_s": 0.021537,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.025843417000000812,
+       "user_s": 0.019055,
+       "sys_s": 0.003872,
+       "cpu_s": 0.022927,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.02444462499999922,
+       "user_s": 0.018595,
+       "sys_s": 0.003773,
+       "cpu_s": 0.022368,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.023525665999997614,
+       "user_s": 0.01787,
+       "sys_s": 0.0037749999999999997,
+       "cpu_s": 0.021645,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.02331179200000122,
+       "user_s": 0.017724,
+       "sys_s": 0.003649,
+       "cpu_s": 0.021373,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.024454562499999888,
+     "min_wall_s": 0.02331179200000122,
+     "max_wall_s": 0.026235125000001247,
+     "median_cpu_s": 0.0223485,
+     "peak_rss_mb": 3.921875
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-100000.srt --shift 1500 -o $TMP/bsrt-bench-z1ip9mjw/p.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.3336062499999999,
+       "user_s": 0.305465,
+       "sys_s": 0.017188,
+       "cpu_s": 0.32265299999999997,
+       "maxrss_bytes": 77807616.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.3467796249999999,
+       "user_s": 0.317484,
+       "sys_s": 0.018489,
+       "cpu_s": 0.33597299999999997,
+       "maxrss_bytes": 77742080.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.36455629099999953,
+       "user_s": 0.32220299999999996,
+       "sys_s": 0.020256,
+       "cpu_s": 0.34245899999999996,
+       "maxrss_bytes": 77709312.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.3446481659999989,
+       "user_s": 0.312474,
+       "sys_s": 0.019774,
+       "cpu_s": 0.332248,
+       "maxrss_bytes": 77774848.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.338223417,
+       "user_s": 0.303516,
+       "sys_s": 0.023232,
+       "cpu_s": 0.326748,
+       "maxrss_bytes": 77774848.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.33337191599999905,
+       "user_s": 0.30378,
+       "sys_s": 0.018837,
+       "cpu_s": 0.322617,
+       "maxrss_bytes": 77692928.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.34381116600000006,
+       "user_s": 0.311514,
+       "sys_s": 0.017914,
+       "cpu_s": 0.329428,
+       "maxrss_bytes": 78118912.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.32222595900000073,
+       "user_s": 0.29633499999999996,
+       "sys_s": 0.016857,
+       "cpu_s": 0.31319199999999997,
+       "maxrss_bytes": 77725696.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.3182455829999995,
+       "user_s": 0.29477,
+       "sys_s": 0.016356,
+       "cpu_s": 0.31112599999999996,
+       "maxrss_bytes": 77742080.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.35240029100000214,
+       "user_s": 0.32303699999999996,
+       "sys_s": 0.01803,
+       "cpu_s": 0.34106699999999995,
+       "maxrss_bytes": 77676544.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.34101729150000004,
+     "min_wall_s": 0.3182455829999995,
+     "max_wall_s": 0.36455629099999953,
+     "median_cpu_s": 0.328088,
+     "peak_rss_mb": 74.5
+    },
+    {
+     "name": "ffmpeg -itsoffset",
+     "argv": "ffmpeg -nostdin -loglevel error -y -itsoffset 1.5 -i $DATA/srt/cues-100000.srt $TMP/bsrt-bench-z1ip9mjw/f.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.7428640000000009,
+       "user_s": 0.825398,
+       "sys_s": 0.69011,
+       "cpu_s": 1.515508,
+       "maxrss_bytes": 47382528.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.6720596659999991,
+       "user_s": 0.785528,
+       "sys_s": 0.666358,
+       "cpu_s": 1.451886,
+       "maxrss_bytes": 47300608.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.6465730000000001,
+       "user_s": 0.767305,
+       "sys_s": 0.639031,
+       "cpu_s": 1.406336,
+       "maxrss_bytes": 47235072.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.682483125000001,
+       "user_s": 0.8079449999999999,
+       "sys_s": 0.648376,
+       "cpu_s": 1.456321,
+       "maxrss_bytes": 47333376.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.6634325420000007,
+       "user_s": 0.760952,
+       "sys_s": 0.617733,
+       "cpu_s": 1.378685,
+       "maxrss_bytes": 47349760.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.6403889159999991,
+       "user_s": 0.7674519999999999,
+       "sys_s": 0.5891879999999999,
+       "cpu_s": 1.3566399999999998,
+       "maxrss_bytes": 47284224.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.6180840419999996,
+       "user_s": 0.7368469999999999,
+       "sys_s": 0.568323,
+       "cpu_s": 1.30517,
+       "maxrss_bytes": 47185920.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.627576792000001,
+       "user_s": 0.74079,
+       "sys_s": 0.5698909999999999,
+       "cpu_s": 1.3106809999999998,
+       "maxrss_bytes": 47349760.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.606516749999999,
+       "user_s": 0.736131,
+       "sys_s": 0.565684,
+       "cpu_s": 1.301815,
+       "maxrss_bytes": 47218688.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.651287583000002,
+       "user_s": 0.768894,
+       "sys_s": 0.617808,
+       "cpu_s": 1.386702,
+       "maxrss_bytes": 47300608.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.648930291500001,
+     "min_wall_s": 0.606516749999999,
+     "max_wall_s": 0.7428640000000009,
+     "median_cpu_s": 1.3826935,
+     "peak_rss_mb": 45.1875
+    }
+   ]
+  },
+  {
+   "case": "SRT to WebVTT, 100,000 cues (7.1 MB)",
+   "runs": 10,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-100000.srt --to vtt -o $TMP/bsrt-bench-z1ip9mjw/b.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.0328213340000012,
+       "user_s": 0.020255,
+       "sys_s": 0.005651,
+       "cpu_s": 0.025906,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.025585041999999447,
+       "user_s": 0.018465,
+       "sys_s": 0.0043619999999999996,
+       "cpu_s": 0.022827,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.02906820800000176,
+       "user_s": 0.020332,
+       "sys_s": 0.005438999999999999,
+       "cpu_s": 0.025771,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.025140291999999675,
+       "user_s": 0.018304,
+       "sys_s": 0.004078,
+       "cpu_s": 0.022382,
+       "maxrss_bytes": 4128768.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.047428582999998525,
+       "user_s": 0.026185,
+       "sys_s": 0.007937999999999999,
+       "cpu_s": 0.034123,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.05356108300000173,
+       "user_s": 0.023254999999999998,
+       "sys_s": 0.006937,
+       "cpu_s": 0.030191999999999997,
+       "maxrss_bytes": 4128768.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.02901004200000301,
+       "user_s": 0.020928,
+       "sys_s": 0.004874,
+       "cpu_s": 0.025802,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.027723333000004402,
+       "user_s": 0.020482,
+       "sys_s": 0.00448,
+       "cpu_s": 0.024961999999999998,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.030776583000005076,
+       "user_s": 0.021568,
+       "sys_s": 0.005718,
+       "cpu_s": 0.027286,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.03847437499999984,
+       "user_s": 0.023455999999999998,
+       "sys_s": 0.007626,
+       "cpu_s": 0.031082,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.029922395500003418,
+     "min_wall_s": 0.025140291999999675,
+     "max_wall_s": 0.05356108300000173,
+     "median_cpu_s": 0.025854,
+     "peak_rss_mb": 3.9375
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-100000.srt --to-vtt -o $TMP/bsrt-bench-z1ip9mjw/p.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.5407883330000018,
+       "user_s": 0.40459799999999996,
+       "sys_s": 0.039033,
+       "cpu_s": 0.44363099999999994,
+       "maxrss_bytes": 77283328.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.4098663330000001,
+       "user_s": 0.345589,
+       "sys_s": 0.031783,
+       "cpu_s": 0.377372,
+       "maxrss_bytes": 76414976.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.36931091699999996,
+       "user_s": 0.32721,
+       "sys_s": 0.024641,
+       "cpu_s": 0.351851,
+       "maxrss_bytes": 76431360.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.39847295799999927,
+       "user_s": 0.337084,
+       "sys_s": 0.026414999999999998,
+       "cpu_s": 0.363499,
+       "maxrss_bytes": 77217792.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.4875052910000015,
+       "user_s": 0.388297,
+       "sys_s": 0.034727,
+       "cpu_s": 0.423024,
+       "maxrss_bytes": 76464128.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.6591497080000011,
+       "user_s": 0.415992,
+       "sys_s": 0.041454,
+       "cpu_s": 0.45744599999999996,
+       "maxrss_bytes": 76480512.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.4415837499999995,
+       "user_s": 0.36606099999999997,
+       "sys_s": 0.035141,
+       "cpu_s": 0.40120199999999995,
+       "maxrss_bytes": 77152256.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.44779558300000133,
+       "user_s": 0.361606,
+       "sys_s": 0.033327999999999997,
+       "cpu_s": 0.394934,
+       "maxrss_bytes": 77201408.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.5533464170000002,
+       "user_s": 0.403899,
+       "sys_s": 0.041840999999999996,
+       "cpu_s": 0.44574,
+       "maxrss_bytes": 76513280.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.49191566700000067,
+       "user_s": 0.381621,
+       "sys_s": 0.040228,
+       "cpu_s": 0.421849,
+       "maxrss_bytes": 76496896.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.4676504370000014,
+     "min_wall_s": 0.36931091699999996,
+     "max_wall_s": 0.6591497080000011,
+     "median_cpu_s": 0.4115255,
+     "peak_rss_mb": 73.703125
+    },
+    {
+     "name": "ffmpeg",
+     "argv": "ffmpeg -nostdin -loglevel error -y -i $DATA/srt/cues-100000.srt $TMP/bsrt-bench-z1ip9mjw/f.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.9128082500000012,
+       "user_s": 0.9120499999999999,
+       "sys_s": 0.71093,
+       "cpu_s": 1.6229799999999999,
+       "maxrss_bytes": 47366144.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.8515806660000003,
+       "user_s": 0.8792939999999999,
+       "sys_s": 0.697024,
+       "cpu_s": 1.5763179999999999,
+       "maxrss_bytes": 47366144.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 1.1497192500000004,
+       "user_s": 0.913724,
+       "sys_s": 0.6670539999999999,
+       "cpu_s": 1.580778,
+       "maxrss_bytes": 47316992.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.7134792919999988,
+       "user_s": 0.824726,
+       "sys_s": 0.616813,
+       "cpu_s": 1.441539,
+       "maxrss_bytes": 47251456.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 1.0942336659999974,
+       "user_s": 0.994246,
+       "sys_s": 0.732868,
+       "cpu_s": 1.7271139999999998,
+       "maxrss_bytes": 47349760.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 2.365283999999999,
+       "user_s": 1.016693,
+       "sys_s": 0.7725879999999999,
+       "cpu_s": 1.789281,
+       "maxrss_bytes": 47366144.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.9840070409999981,
+       "user_s": 0.975947,
+       "sys_s": 0.783517,
+       "cpu_s": 1.759464,
+       "maxrss_bytes": 47382528.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.9525263339999981,
+       "user_s": 0.934071,
+       "sys_s": 0.7406619999999999,
+       "cpu_s": 1.6747329999999998,
+       "maxrss_bytes": 47398912.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 1.0453370419999999,
+       "user_s": 0.924512,
+       "sys_s": 0.750027,
+       "cpu_s": 1.674539,
+       "maxrss_bytes": 47366144.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 1.8489239999999967,
+       "user_s": 1.026756,
+       "sys_s": 0.7872979999999999,
+       "cpu_s": 1.814054,
+       "maxrss_bytes": 47382528.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 1.014672041499999,
+     "min_wall_s": 0.7134792919999988,
+     "max_wall_s": 2.365283999999999,
+     "median_cpu_s": 1.674636,
+     "peak_rss_mb": 45.203125
+    }
+   ]
+  },
+  {
+   "case": "stats, 100,000 cues (7.1 MB)",
+   "runs": 10,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-100000.srt --stats -o $TMP/bsrt-bench-z1ip9mjw/b.txt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.026627749999995842,
+       "user_s": 0.020946,
+       "sys_s": 0.002531,
+       "cpu_s": 0.023476999999999998,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.026824208000000738,
+       "user_s": 0.021426999999999998,
+       "sys_s": 0.002714,
+       "cpu_s": 0.024141,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.025921042000000227,
+       "user_s": 0.020742,
+       "sys_s": 0.0027029999999999997,
+       "cpu_s": 0.023445,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.02583824999999962,
+       "user_s": 0.020503,
+       "sys_s": 0.002633,
+       "cpu_s": 0.023136,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.02530941599999892,
+       "user_s": 0.020444,
+       "sys_s": 0.002485,
+       "cpu_s": 0.022929,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.026058833000000448,
+       "user_s": 0.020631999999999998,
+       "sys_s": 0.0029029999999999998,
+       "cpu_s": 0.023534999999999997,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.027116165999998998,
+       "user_s": 0.021342,
+       "sys_s": 0.002745,
+       "cpu_s": 0.024087,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.02283599999999808,
+       "user_s": 0.018809,
+       "sys_s": 0.002127,
+       "cpu_s": 0.020936,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.02405845799999895,
+       "user_s": 0.019466,
+       "sys_s": 0.0022099999999999997,
+       "cpu_s": 0.021676,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.025250250000006247,
+       "user_s": 0.019951999999999998,
+       "sys_s": 0.002734,
+       "cpu_s": 0.022685999999999998,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.025879645999999923,
+     "min_wall_s": 0.02283599999999808,
+     "max_wall_s": 0.027116165999998998,
+     "median_cpu_s": 0.0232905,
+     "peak_rss_mb": 2.921875
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-100000.srt --stats -o $TMP/bsrt-bench-z1ip9mjw/p.txt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.32214516599999854,
+       "user_s": 0.292579,
+       "sys_s": 0.017532,
+       "cpu_s": 0.31011099999999997,
+       "maxrss_bytes": 70369280.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.3611349589999975,
+       "user_s": 0.315069,
+       "sys_s": 0.018823,
+       "cpu_s": 0.33389199999999997,
+       "maxrss_bytes": 70402048.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.31911137499999853,
+       "user_s": 0.292516,
+       "sys_s": 0.01559,
+       "cpu_s": 0.308106,
+       "maxrss_bytes": 70205440.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.3156460409999937,
+       "user_s": 0.288054,
+       "sys_s": 0.016094999999999998,
+       "cpu_s": 0.304149,
+       "maxrss_bytes": 70205440.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.3091345830000023,
+       "user_s": 0.280847,
+       "sys_s": 0.017197,
+       "cpu_s": 0.29804400000000003,
+       "maxrss_bytes": 70385664.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.31118595899999946,
+       "user_s": 0.28524499999999997,
+       "sys_s": 0.015493999999999999,
+       "cpu_s": 0.300739,
+       "maxrss_bytes": 70172672.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.3052749590000019,
+       "user_s": 0.277122,
+       "sys_s": 0.016821,
+       "cpu_s": 0.29394299999999995,
+       "maxrss_bytes": 70336512.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.2937149160000061,
+       "user_s": 0.26794599999999996,
+       "sys_s": 0.014438,
+       "cpu_s": 0.28238399999999997,
+       "maxrss_bytes": 70238208.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.2856304159999965,
+       "user_s": 0.261451,
+       "sys_s": 0.014726,
+       "cpu_s": 0.276177,
+       "maxrss_bytes": 70336512.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.3018132080000058,
+       "user_s": 0.27544199999999996,
+       "sys_s": 0.015319,
+       "cpu_s": 0.29076099999999994,
+       "maxrss_bytes": 70352896.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.3101602710000009,
+     "min_wall_s": 0.2856304159999965,
+     "max_wall_s": 0.3611349589999975,
+     "median_cpu_s": 0.29939150000000003,
+     "peak_rss_mb": 67.140625
+    }
+   ]
+  },
+  {
+   "case": "shift +1.5 s, 1,000,000 cues (73.9 MB)",
+   "runs": 5,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-1000000.srt --shift +1.5s -o $TMP/bsrt-bench-z1ip9mjw/b.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.2526702499999942,
+       "user_s": 0.204169,
+       "sys_s": 0.028602,
+       "cpu_s": 0.23277099999999998,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.22667854200000193,
+       "user_s": 0.189651,
+       "sys_s": 0.027101,
+       "cpu_s": 0.216752,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.23578591700000118,
+       "user_s": 0.195886,
+       "sys_s": 0.030543999999999998,
+       "cpu_s": 0.22643,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.25863729099999944,
+       "user_s": 0.207839,
+       "sys_s": 0.030285,
+       "cpu_s": 0.238124,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.41264637500000845,
+       "user_s": 0.27030499999999996,
+       "sys_s": 0.042599,
+       "cpu_s": 0.31290399999999996,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.2526702499999942,
+     "min_wall_s": 0.22667854200000193,
+     "max_wall_s": 0.41264637500000845,
+     "median_cpu_s": 0.23277099999999998,
+     "peak_rss_mb": 3.921875
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-1000000.srt --shift 1500 -o $TMP/bsrt-bench-z1ip9mjw/p.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 3.266310749999988,
+       "user_s": 3.026745,
+       "sys_s": 0.135401,
+       "cpu_s": 3.162146,
+       "maxrss_bytes": 734035968.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.5873656670000003,
+       "user_s": 3.215203,
+       "sys_s": 0.166275,
+       "cpu_s": 3.381478,
+       "maxrss_bytes": 734052352.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.5560874170000005,
+       "user_s": 3.147685,
+       "sys_s": 0.181116,
+       "cpu_s": 3.328801,
+       "maxrss_bytes": 736182272.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.7547543750000045,
+       "user_s": 3.353522,
+       "sys_s": 0.196882,
+       "cpu_s": 3.550404,
+       "maxrss_bytes": 734101504.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.7948096669999813,
+       "user_s": 3.373398,
+       "sys_s": 0.19286499999999998,
+       "cpu_s": 3.5662629999999997,
+       "maxrss_bytes": 660193280.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 3.5873656670000003,
+     "min_wall_s": 3.266310749999988,
+     "max_wall_s": 3.7948096669999813,
+     "median_cpu_s": 3.381478,
+     "peak_rss_mb": 702.078125
+    },
+    {
+     "name": "ffmpeg -itsoffset",
+     "argv": "ffmpeg -nostdin -loglevel error -y -itsoffset 1.5 -i $DATA/srt/cues-1000000.srt $TMP/bsrt-bench-z1ip9mjw/f.srt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 9.289052124999998,
+       "user_s": 8.269017,
+       "sys_s": 6.735022,
+       "cpu_s": 15.004038999999999,
+       "maxrss_bytes": 339165184.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 8.457820332999987,
+       "user_s": 8.313063,
+       "sys_s": 6.896139,
+       "cpu_s": 15.209202,
+       "maxrss_bytes": 339247104.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 7.977036333000001,
+       "user_s": 8.178981,
+       "sys_s": 6.901004,
+       "cpu_s": 15.079985,
+       "maxrss_bytes": 339247104.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 9.779113750000008,
+       "user_s": 9.203683,
+       "sys_s": 7.902957,
+       "cpu_s": 17.10664,
+       "maxrss_bytes": 339476480.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 9.857655584000014,
+       "user_s": 8.853657,
+       "sys_s": 7.319962,
+       "cpu_s": 16.173619000000002,
+       "maxrss_bytes": 339378176.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 9.289052124999998,
+     "min_wall_s": 7.977036333000001,
+     "max_wall_s": 9.857655584000014,
+     "median_cpu_s": 15.209202,
+     "peak_rss_mb": 323.75
+    }
+   ]
+  },
+  {
+   "case": "SRT to WebVTT, 1,000,000 cues (73.9 MB)",
+   "runs": 5,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-1000000.srt --to vtt -o $TMP/bsrt-bench-z1ip9mjw/b.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.24241337500001237,
+       "user_s": 0.196843,
+       "sys_s": 0.025147,
+       "cpu_s": 0.22199,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.23347462499998528,
+       "user_s": 0.19472299999999998,
+       "sys_s": 0.026846,
+       "cpu_s": 0.221569,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.2442328330000123,
+       "user_s": 0.198408,
+       "sys_s": 0.029942999999999997,
+       "cpu_s": 0.228351,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.2148165410000047,
+       "user_s": 0.18314899999999998,
+       "sys_s": 0.023776,
+       "cpu_s": 0.20692499999999997,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.34673133399996914,
+       "user_s": 0.24739499999999998,
+       "sys_s": 0.041149,
+       "cpu_s": 0.28854399999999997,
+       "maxrss_bytes": 4112384.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.24241337500001237,
+     "min_wall_s": 0.2148165410000047,
+     "max_wall_s": 0.34673133399996914,
+     "median_cpu_s": 0.22199,
+     "peak_rss_mb": 3.921875
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-1000000.srt --to-vtt -o $TMP/bsrt-bench-z1ip9mjw/p.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 3.1828934170000025,
+       "user_s": 2.953302,
+       "sys_s": 0.14865599999999998,
+       "cpu_s": 3.1019579999999998,
+       "maxrss_bytes": 649347072.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.4757500409999977,
+       "user_s": 3.162267,
+       "sys_s": 0.158984,
+       "cpu_s": 3.3212509999999997,
+       "maxrss_bytes": 651444224.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.3375578330000053,
+       "user_s": 3.042027,
+       "sys_s": 0.163788,
+       "cpu_s": 3.205815,
+       "maxrss_bytes": 651460608.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 5.2150837920000015,
+       "user_s": 3.848133,
+       "sys_s": 0.32706999999999997,
+       "cpu_s": 4.175203,
+       "maxrss_bytes": 718553088.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 4.094899333000001,
+       "user_s": 3.471249,
+       "sys_s": 0.203924,
+       "cpu_s": 3.675173,
+       "maxrss_bytes": 651575296.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 3.4757500409999977,
+     "min_wall_s": 3.1828934170000025,
+     "max_wall_s": 5.2150837920000015,
+     "median_cpu_s": 3.3212509999999997,
+     "peak_rss_mb": 685.265625
+    },
+    {
+     "name": "ffmpeg",
+     "argv": "ffmpeg -nostdin -loglevel error -y -i $DATA/srt/cues-1000000.srt $TMP/bsrt-bench-z1ip9mjw/f.vtt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 9.691565583,
+       "user_s": 9.07736,
+       "sys_s": 7.317165,
+       "cpu_s": 16.394525,
+       "maxrss_bytes": 339279872.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 8.442544374999983,
+       "user_s": 8.522946,
+       "sys_s": 6.917506,
+       "cpu_s": 15.440452,
+       "maxrss_bytes": 339410944.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 8.168077417000006,
+       "user_s": 8.637052,
+       "sys_s": 6.954167,
+       "cpu_s": 15.591219,
+       "maxrss_bytes": 339410944.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 11.156847083000002,
+       "user_s": 9.871136,
+       "sys_s": 7.583058,
+       "cpu_s": 17.454194,
+       "maxrss_bytes": 339361792.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 26.829293167000003,
+       "user_s": 10.118445,
+       "sys_s": 7.641413,
+       "cpu_s": 17.759858,
+       "maxrss_bytes": 339312640.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 9.691565583,
+     "min_wall_s": 8.168077417000006,
+     "max_wall_s": 26.829293167000003,
+     "median_cpu_s": 16.394525,
+     "peak_rss_mb": 323.6875
+    }
+   ]
+  },
+  {
+   "case": "stats, 1,000,000 cues (73.9 MB)",
+   "runs": 5,
+   "warmup": 1,
+   "results": [
+    {
+     "name": "blood-srt",
+     "argv": "./blood-srt $DATA/srt/cues-1000000.srt --stats -o $TMP/bsrt-bench-z1ip9mjw/b.txt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 0.23981416600003058,
+       "user_s": 0.20946399999999998,
+       "sys_s": 0.013623,
+       "cpu_s": 0.22308699999999998,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.23219791600001827,
+       "user_s": 0.205194,
+       "sys_s": 0.012638,
+       "cpu_s": 0.217832,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.24051287500003582,
+       "user_s": 0.204028,
+       "sys_s": 0.014188,
+       "cpu_s": 0.218216,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.22848504200004527,
+       "user_s": 0.203368,
+       "sys_s": 0.01102,
+       "cpu_s": 0.214388,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 0.21529270799999267,
+       "user_s": 0.19380699999999998,
+       "sys_s": 0.011222,
+       "cpu_s": 0.205029,
+       "maxrss_bytes": 3063808.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 0.23219791600001827,
+     "min_wall_s": 0.21529270799999267,
+     "max_wall_s": 0.24051287500003582,
+     "median_cpu_s": 0.217832,
+     "peak_rss_mb": 2.921875
+    },
+    {
+     "name": "python stdlib",
+     "argv": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3 ./benchmarks/competitors/py_srt.py $DATA/srt/cues-1000000.srt --stats -o $TMP/bsrt-bench-z1ip9mjw/p.txt",
+     "note": "",
+     "samples": [
+      {
+       "wall_s": 3.0967231250000395,
+       "user_s": 2.70537,
+       "sys_s": 0.118405,
+       "cpu_s": 2.823775,
+       "maxrss_bytes": 649576448.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.094262375000028,
+       "user_s": 2.798059,
+       "sys_s": 0.148118,
+       "cpu_s": 2.946177,
+       "maxrss_bytes": 603717632.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.6365413750000357,
+       "user_s": 2.942143,
+       "sys_s": 0.16350699999999999,
+       "cpu_s": 3.1056500000000002,
+       "maxrss_bytes": 647168000.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.4338374170000066,
+       "user_s": 2.749954,
+       "sys_s": 0.161078,
+       "cpu_s": 2.9110319999999996,
+       "maxrss_bytes": 554123264.0,
+       "exit": 0.0,
+       "timeout": false
+      },
+      {
+       "wall_s": 3.1669200000000046,
+       "user_s": 2.783009,
+       "sys_s": 0.140014,
+       "cpu_s": 2.9230229999999997,
+       "maxrss_bytes": 520814592.0,
+       "exit": 0.0,
+       "timeout": false
+      }
+     ],
+     "status": "ok",
+     "reason": "",
+     "median_wall_s": 3.1669200000000046,
+     "min_wall_s": 3.094262375000028,
+     "max_wall_s": 3.6365413750000357,
+     "median_cpu_s": 2.9230229999999997,
+     "peak_rss_mb": 619.484375
+    }
+   ]
+  }
+ ]
+}
